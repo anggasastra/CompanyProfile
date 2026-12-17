@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minar Jaya Logam — Karya Logam Bergaya | CV. Tri Hasta Tunggalindo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #faf9f6;
+      color: #111827;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Tekstur grid arsitektural halus untuk kesan bengkel fabrikasi presisi */
+    .bg-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .text-bronze-gradient {
+      background: linear-gradient(120deg, #fcd34d 0%, #f59e0b 45%, #d97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .glass-dark {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+<body class="bg-[#faf9f6] text-stone-900 antialiased overflow-x-hidden selection:bg-amber-500/30 selection:text-stone-950">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex items-center gap-3 min-w-0 group">
+        <div id="navLogoBox" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center font-black text-lg shrink-0 overflow-hidden shadow-lg shadow-amber-500/20 ring-1 ring-amber-300/40">
+          <img id="navLogoImg" src="" alt="Logo Minar Jaya Logam" class="hidden w-full h-full object-cover" />
+          <i id="navLogoIcon" class="fa-solid fa-fire-burner"></i>
+        </div>
+        <div class="min-w-0">
+          <span id="navShopName" class="block font-display text-base sm:text-lg font-extrabold tracking-tight text-white truncate group-hover:text-amber-300 transition">Minar Jaya Logam</span>
+          <span class="block text-[10px] sm:text-[11px] font-semibold text-amber-400/90 uppercase tracking-[0.14em] truncate">CV. Tri Hasta Tunggalindo</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-slate-300 tracking-wide">
+        <a href="#beranda" class="hover:text-amber-400 transition">Beranda</a>
+        <a href="#tentang" class="hover:text-amber-400 transition">Tentang Kami</a>
+        <a href="#layanan" class="hover:text-amber-400 transition">Layanan</a>
+        <a href="#katalog" class="hover:text-amber-400 transition">Etalase</a>
+        <a href="#alur" class="hover:text-amber-400 transition">Alur Kerja</a>
+        <a href="#faq" class="hover:text-amber-400 transition">FAQ</a>
+        <a href="#kontak" class="hover:text-amber-400 transition">Kontak</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a id="headerWaBtn" href="https://wa.me/6287747824466" target="_blank" rel="noopener noreferrer"
+           class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-lg shadow-amber-500/20 transition">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span class="hidden sm:inline">Konsultasi</span>
+          <span class="sm:hidden">WA</span>
+        </a>
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Buka Menu Navigasi"
+                class="lg:hidden w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white flex items-center justify-center transition">
+          <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavMenu" class="hidden lg:hidden border-t border-white/10 bg-[#0b1120] px-4 py-4">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium text-slate-200">
+        <a href="#beranda" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-white/5 transition">Beranda</a>
+        <a href="#tentang" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-white/5 transition">Tentang Kami</a>
+        <a href="#layanan" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-white/5 transition">Layanan</a>
+        <a href="#katalog" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-white/5 transition">Etalase</a>
+        <a href="#alur" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-white/5 transition">Alur Kerja</a>
+        <a href="#faq" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-white/5 transition">FAQ</a>
+        <a href="#kontak" onclick="toggleMobileMenu(false)" class="col-span-2 px-3 py-2.5 rounded-xl bg-white/5 text-amber-300 font-semibold text-center hover:bg-white/10 transition">Kontak & Lokasi Workshop</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="beranda" class="relative bg-slate-950 text-white overflow-hidden">
+    <!-- Ilustrasi Latar Banner Custom (Industrial Metalwork & Welding) -->
+    <svg id="heroBgSvg" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"
+         class="absolute inset-0 w-full h-full pointer-events-none">
+      <defs>
+        <linearGradient id="bgSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#090d16" />
+          <stop offset="50%" stop-color="#111827" />
+          <stop offset="100%" stop-color="#1c1917" />
+        </linearGradient>
+        <radialGradient id="weldGlow" cx="68%" cy="46%" r="38%">
+          <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45" />
+          <stop offset="35%" stop-color="#d97706" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#090d16" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="coolGlow" cx="18%" cy="80%" r="35%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#090d16" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#334155" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9" />
+        </linearGradient>
+      </defs>
+
+      <!-- Base & Pencahayaan Ambient -->
+      <rect width="1600" height="900" fill="url(#bgSteel)" />
+      <rect width="1600" height="900" fill="url(#weldGlow)" />
+      <rect width="1600" height="900" fill="url(#coolGlow)" />
+
+      <!-- Siluet Rangka Atap / Kanopi Baja Perspektif -->
+      <g stroke="#475569" stroke-opacity="0.28" fill="none">
+        <path d="M-40 240 L1640 80" stroke-width="18" />
+        <path d="M-40 240 L1640 80" stroke="#94a3b8" stroke-opacity="0.16" stroke-width="2" />
+        <path d="M-40 160 L1640 0" stroke-width="10" />
+        <path d="M120 225 L120 900 M420 196 L420 900 M760 163 L760 900 M1120 129 L1120 900 M1460 97 L1460 900" stroke-width="2.5" stroke-opacity="0.18" />
+        <!-- Diagonal Truss -->
+        <path d="M120 225 L270 125 L420 196 L590 95 L760 163 L940 62 L1120 129 L1290 32 L1460 97" stroke-width="2" stroke-opacity="0.22" />
+      </g>
+
+      <!-- Siluet Panel Pagar Laser Cutting Minimalis -->
+      <g transform="translate(880, 210)" opacity="0.22">
+        <rect x="0" y="0" width="640" height="520" fill="url(#beamGrad)" stroke="#64748b" stroke-width="2" />
+        <line x1="160" y1="0" x2="160" y2="520" stroke="#94a3b8" stroke-width="2" />
+        <line x1="320" y1="0" x2="320" y2="520" stroke="#94a3b8" stroke-width="2" />
+        <line x1="480" y1="0" x2="480" y2="520" stroke="#94a3b8" stroke-width="2" />
+        <!-- Motif Garis Diagonal Laser Cutting -->
+        <g stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.5">
+          <path d="M0 120 L160 0 M0 240 L160 120 M0 360 L160 240 M0 480 L160 360" />
+          <path d="M160 0 L320 120 M160 120 L320 240 M160 240 L320 360 M160 360 L320 480" />
+          <path d="M320 120 L480 0 M320 240 L480 120 M320 360 L480 240 M320 480 L480 360" />
+          <path d="M480 0 L640 120 M480 120 L640 240 M480 240 L640 360 M480 360 L640 480" />
+        </g>
+      </g>
+
+      <!-- Garis Blueprint Halus -->
+      <g stroke="#f59e0b" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="6 8">
+        <line x1="0" y1="680" x2="1600" y2="680" />
+        <line x1="1080" y1="0" x2="1080" y2="900" />
+      </g>
+
+      <!-- Percikan Las (Welding Sparks) -->
+      <g stroke-linecap="round">
+        <circle cx="1088" cy="414" r="6" fill="#fef3c7" opacity="0.95" />
+        <circle cx="1088" cy="414" r="18" fill="#fbbf24" opacity="0.3" />
+        <line x1="1088" y1="414" x2="1175" y2="352" stroke="#fde68a" stroke-width="2" opacity="0.7" />
+        <line x1="1088" y1="414" x2="1198" y2="438" stroke="#f59e0b" stroke-width="1.8" opacity="0.65" />
+        <line x1="1088" y1="414" x2="1142" y2="508" stroke="#fbbf24" stroke-width="1.5" opacity="0.55" />
+        <line x1="1088" y1="414" x2="1008" y2="495" stroke="#fcd34d" stroke-width="1.6" opacity="0.5" />
+        <line x1="1088" y1="414" x2="1015" y2="345" stroke="#f59e0b" stroke-width="1.4" opacity="0.45" />
+        <line x1="1088" y1="414" x2="1225" y2="380" stroke="#fef3c7" stroke-width="1.2" opacity="0.4" />
+        <circle cx="1186" cy="344" r="2.2" fill="#fef3c7" opacity="0.85" />
+        <circle cx="1210" cy="441" r="2" fill="#fde68a" opacity="0.75" />
+        <circle cx="1152" cy="522" r="2.5" fill="#fbbf24" opacity="0.65" />
+        <circle cx="994" cy="508" r="1.8" fill="#f59e0b" opacity="0.6" />
+        <circle cx="1248" cy="488" r="1.6" fill="#fcd34d" opacity="0.5" />
+        <circle cx="1040" cy="322" r="1.8" fill="#fde68a" opacity="0.55" />
+        <circle cx="965" cy="430" r="1.5" fill="#fbbf24" opacity="0.45" />
+        <circle cx="1265" cy="368" r="2" fill="#fef3c7" opacity="0.5" />
+      </g>
+    </svg>
+    <!-- Layer Overlay Gelap agar teks tetap kontras & elegan -->
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/72 to-slate-950/48 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/40 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-arch-grid opacity-35 pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-2xl space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
+            <i class="fa-solid fa-location-dot text-[10px]"></i>
+            <span id="heroLocationBadge">Lelateng, Negara — Jembrana, Bali</span>
+          </span>
+          <span id="liveStatusPill" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-slate-300 border border-white/15">
+            <i class="fa-solid fa-circle-notch fa-spin text-[10px]"></i> Memuat Katalog
+          </span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+          Karya Logam Bergaya untuk <span class="text-bronze-gradient">Hunian &amp; Ruang Usaha</span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Bengkel las dan fabrikasi logam di bawah naungan <strong class="text-white">CV. Tri Hasta Tunggalindo</strong>. Dikerjakan presisi di workshop 4+ are dengan material pilihan dan finishing cat epoxy anti karat.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#katalog" class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg shadow-amber-500/20 transition">
+            <i class="fa-solid fa-store"></i>
+            <span>Lihat Etalase Produk</span>
+          </a>
+          <a id="heroWaBtn" href="https://wa.me/6287747824466" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/15 text-white border border-white/20 font-bold text-sm px-6 py-3 rounded-xl flex items-center gap-2 transition">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+            <span>Konsultasi Gratis</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-white/10">
+          <div>
+            <p class="font-display text-lg sm:text-xl font-extrabold text-white">4+ Are</p>
+            <p class="text-[11px] text-slate-400">Luas Workshop</p>
+          </div>
+          <div>
+            <p class="font-display text-lg sm:text-xl font-extrabold text-amber-400">SNI</p>
+            <p class="text-[11px] text-slate-400">Material Pilihan</p>
+          </div>
+          <div>
+            <p class="font-display text-lg sm:text-xl font-extrabold text-white">Epoxy</p>
+            <p class="text-[11px] text-slate-400">Finishing Anti Karat</p>
+          </div>
+          <div>
+            <p class="font-display text-lg sm:text-xl font-extrabold text-emerald-400">Garansi</p>
+            <p class="text-[11px] text-slate-400">Pengerjaan Rapi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG KAMI -->
+  <section id="tentang" class="py-14 sm:py-20 bg-[#faf9f6] border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-px bg-amber-600"></span>
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-700">Profil &amp; Legalitas</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-stone-900 leading-tight">
+            Mitra Konstruksi Besi Terpercaya di Jembrana &amp; Bali
+          </h2>
+          <div class="inline-flex items-center gap-2.5 mt-2 px-4 py-2 rounded-xl bg-white border border-stone-200 shadow-sm text-xs font-semibold text-stone-800">
+            <i class="fa-solid fa-building-shield text-amber-600"></i>
+            <span>Unit Usaha dari <strong>CV. Tri Hasta Tunggalindo</strong></span>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-4 text-stone-600 text-sm sm:text-base leading-relaxed">
+          <p>
+            <strong class="text-stone-900">Minar Jaya Logam</strong> merupakan unit usaha bengkel las dan fabrikasi logam di bawah naungan <strong class="text-stone-900">CV. Tri Hasta Tunggalindo</strong>. Kami menghadirkan perpaduan kekuatan struktur, kerapian pengelasan, dan estetika desain modern untuk hunian pribadi, ruko, villa, kendaraan usaha, maupun bangunan komersial.
+          </p>
+          <p>
+            <strong class="text-stone-900">Workshop seluas lebih dari 4 are</strong> memungkinkan pengerjaan presisi dengan tenaga tukang las berpengalaman—mulai dari pemotongan, perakitan konstruksi skala kecil hingga besar, sampai tahap finishing cat epoxy dan anti karat.
+          </p>
+          <p>
+            Setiap pekerjaan menggunakan perhitungan volume material yang akurat dan transparan, sehingga Anda mendapatkan kualitas material sesuai spesifikasi yang disepakati tanpa biaya tersembunyi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Visi & Misi -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-7 rounded-2xl bg-[#0d1320] text-white space-y-3 border border-slate-800">
+          <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-400">
+            <i class="fa-solid fa-eye"></i> Visi Perusahaan
+          </span>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            Menjadi workshop fabrikasi logam dan konstruksi las pilihan utama di Bali yang mengedepankan kualitas struktur, kerapian finishing, serta ketepatan waktu pengerjaan.
+          </p>
+        </div>
+        <div class="p-7 rounded-2xl bg-white border border-stone-200 shadow-sm space-y-3">
+          <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-700">
+            <i class="fa-solid fa-bullseye"></i> Misi Perusahaan
+          </span>
+          <ul class="text-sm text-stone-700 space-y-2 leading-relaxed">
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amber-600 mt-1 text-xs"></i><span>Menggunakan material SNI dan standar finishing epoxy anti karat.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amber-600 mt-1 text-xs"></i><span>Memberikan estimasi harga transparan sesuai ukuran aktual di lapangan.</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amber-600 mt-1 text-xs"></i><span>Menjaga kepuasan klien melalui layanan konsultasi dan garansi konstruksi.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN UTAMA -->
+  <section id="layanan" class="py-14 sm:py-20 bg-white border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-3 max-w-xl">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-px bg-amber-600"></span>
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-700">Spesialisasi</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-stone-900">Solusi Fabrikasi &amp; Konstruksi Logam</h2>
+        </div>
+        <p class="text-sm text-stone-500 max-w-sm">Dikerjakan langsung di workshop kami oleh tenaga tukang las berpengalaman.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <div class="group p-6 rounded-2xl bg-[#faf9f6] border border-stone-200 hover:border-amber-500/60 hover:bg-white hover:shadow-lg transition duration-300 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-stone-900 text-amber-400 flex items-center justify-center text-base"><i class="fa-solid fa-warehouse"></i></div>
+            <span class="font-display text-xs font-bold text-stone-300 group-hover:text-amber-600 transition">01</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-stone-900 text-sm sm:text-base">Kanopi Carport Alderon</h3>
+            <p class="text-xs text-stone-600 leading-relaxed mt-1.5">Rangka hollow galvanis kokoh dengan atap Alderon peredam panas &amp; suara hujan.</p>
+          </div>
+        </div>
+
+        <div class="group p-6 rounded-2xl bg-[#faf9f6] border border-stone-200 hover:border-amber-500/60 hover:bg-white hover:shadow-lg transition duration-300 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-stone-900 text-amber-400 flex items-center justify-center text-base"><i class="fa-solid fa-gears"></i></div>
+            <span class="font-display text-xs font-bold text-stone-300 group-hover:text-amber-600 transition">02</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-stone-900 text-sm sm:text-base">Pintu Pagar Geser Otomatis</h3>
+            <p class="text-xs text-stone-600 leading-relaxed mt-1.5">Sistem sliding gate bermotor dengan remote control &amp; kunci kopling manual.</p>
+          </div>
+        </div>
+
+        <div class="group p-6 rounded-2xl bg-[#faf9f6] border border-stone-200 hover:border-amber-500/60 hover:bg-white hover:shadow-lg transition duration-300 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-stone-900 text-amber-400 flex items-center justify-center text-base"><i class="fa-solid fa-door-open"></i></div>
+            <span class="font-display text-xs font-bold text-stone-300 group-hover:text-amber-600 transition">03</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-stone-900 text-sm sm:text-base">Pintu Pagar Lipat Laser Cutting</h3>
+            <p class="text-xs text-stone-600 leading-relaxed mt-1.5">Desain minimalis modern dengan kombinasi ornamen plat laser cutting presisi.</p>
+          </div>
+        </div>
+
+        <div class="group p-6 rounded-2xl bg-[#faf9f6] border border-stone-200 hover:border-amber-500/60 hover:bg-white hover:shadow-lg transition duration-300 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-stone-900 text-amber-400 flex items-center justify-center text-base"><i class="fa-solid fa-stairs"></i></div>
+            <span class="font-display text-xs font-bold text-stone-300 group-hover:text-amber-600 transition">04</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-stone-900 text-sm sm:text-base">Railing Tangga &amp; Balkon</h3>
+            <p class="text-xs text-stone-600 leading-relaxed mt-1.5">Pengaman tangga &amp; balkon minimalis industrial yang kuat serta estetis.</p>
+          </div>
+        </div>
+
+        <div class="group p-6 rounded-2xl bg-[#faf9f6] border border-stone-200 hover:border-amber-500/60 hover:bg-white hover:shadow-lg transition duration-300 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-stone-900 text-amber-400 flex items-center justify-center text-base"><i class="fa-solid fa-border-all"></i></div>
+            <span class="font-display text-xs font-bold text-stone-300 group-hover:text-amber-600 transition">05</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-stone-900 text-sm sm:text-base">Teralis Jendela Minimalis</h3>
+            <p class="text-xs text-stone-600 leading-relaxed mt-1.5">Pengaman jendela besi nako solid dengan sambungan las rapi &amp; kuat.</p>
+          </div>
+        </div>
+
+        <div class="group p-6 rounded-2xl bg-[#faf9f6] border border-stone-200 hover:border-amber-500/60 hover:bg-white hover:shadow-lg transition duration-300 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-stone-900 text-amber-400 flex items-center justify-center text-base"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+            <span class="font-display text-xs font-bold text-stone-300 group-hover:text-amber-600 transition">06</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-stone-900 text-sm sm:text-base">Finishing Cat Epoxy &amp; Anti Karat</h3>
+            <p class="text-xs text-stone-600 leading-relaxed mt-1.5">Pelapisan dasar epoxy berkualitas untuk perlindungan maksimal terhadap cuaca tropis.</p>
+          </div>
+        </div>
+
+        <div class="group p-6 rounded-2xl bg-[#0d1320] text-white border border-slate-800 hover:border-amber-500/60 hover:shadow-xl transition duration-300 sm:col-span-2 lg:col-span-3 xl:col-span-2 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-base"><i class="fa-solid fa-truck-pickup"></i></div>
+            <span class="font-display text-xs font-bold text-amber-400/70">07</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-white text-sm sm:text-base">Bak Kendaraan Bermotor</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mt-1.5">Pembuatan, penguatan, dan modifikasi bak kendaraan bermotor sesuai kebutuhan usaha Anda dengan konstruksi las heavy-duty.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETALASE PRODUK (DINAMIS DARI SUPABASE) -->
+  <section id="katalog" class="py-14 sm:py-20 bg-[#faf9f6] border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-px bg-amber-600"></span>
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-700">Etalase Produk</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-stone-900">Katalog &amp; Estimasi Harga</h2>
+          <p class="text-sm text-stone-500">Pilih produk untuk melihat spesifikasi material dan simulasi estimasi ukuran Anda.</p>
+        </div>
+
+        <div class="relative w-full md:w-80">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+          <input type="text" id="catalogSearch" oninput="renderCatalog()" placeholder="Cari kanopi, pintu pagar, teralis..."
+                 class="w-full pl-10 pr-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-sm" />
+        </div>
+      </div>
+
+      <!-- Filter Kategori Dinamis -->
+      <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Loader -->
+      <div id="catalogLoader" class="bg-white rounded-3xl border border-stone-200 p-12 text-center space-y-3 shadow-sm">
+        <i class="fa-solid fa-circle-notch fa-spin text-3xl text-amber-500"></i>
+        <p class="text-sm font-semibold text-stone-600">Memuat etalase produk terbaru...</p>
+      </div>
+
+      <!-- Grid Produk -->
+      <div id="etalaseGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- SERTIFIKASI & LEGALITAS (OTOMATIS TAMPIL DARI APLIKASI ADMIN) -->
+  <section id="sertifikat" class="hidden py-14 sm:py-20 bg-white border-t border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-px bg-amber-600"></span>
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-700">Kredibilitas</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-stone-900">Sertifikasi &amp; Legalitas</h2>
+          <p class="text-sm text-stone-500">Bukti komitmen kualitas dan legalitas usaha kami. Klik gambar untuk memperbesar.</p>
+        </div>
+      </div>
+
+      <div id="certificatesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-14 sm:py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">Tanya Jawab</span>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900">Pertanyaan Umum (FAQ)</h2>
+      </div>
+
+      <div class="space-y-3">
+        <details class="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm" open>
+          <summary class="font-bold text-sm sm:text-base text-slate-900 cursor-pointer flex items-center justify-between gap-3 list-none">
+            <span>Apakah bisa request desain dan ukuran custom?</span>
+            <i class="fa-solid fa-chevron-down text-amber-500 text-xs group-open:rotate-180 transition"></i>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
+            Tentu bisa. Semua produk kanopi, pintu pagar, teralis, railing, hingga bak kendaraan bermotor dibuat menyesuaikan ukuran lokasi serta desain pilihan Anda.
+          </p>
+        </details>
+
+        <details class="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <summary class="font-bold text-sm sm:text-base text-slate-900 cursor-pointer flex items-center justify-between gap-3 list-none">
+            <span>Apakah harga di etalase sudah final?</span>
+            <i class="fa-solid fa-chevron-down text-amber-500 text-xs group-open:rotate-180 transition"></i>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
+            Harga di etalase adalah estimasi awal per m² menggunakan spesifikasi standar. Harga final menyesuaikan ketebalan material, tingkat kerumitan desain, lokasi pemasangan, dan aksesoris tambahan.
+          </p>
+        </details>
+
+        <details class="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <summary class="font-bold text-sm sm:text-base text-slate-900 cursor-pointer flex items-center justify-between gap-3 list-none">
+            <span>Kapan saya bisa mengunjungi workshop langsung?</span>
+            <i class="fa-solid fa-chevron-down text-amber-500 text-xs group-open:rotate-180 transition"></i>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
+            Workshop kami buka setiap <strong>Senin – Sabtu pukul 08.00 – 17.00 WITA</strong> (Minggu tutup). Anda dapat menghubungi kami terlebih dahulu melalui WhatsApp sebelum berkunjung.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK, LOKASI & PETA -->
+  <section id="kontak" class="py-14 sm:py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <div class="lg:col-span-5 space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">Kontak & Lokasi</span>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">Kunjungi Workshop Kami</h2>
+          <p class="text-sm text-slate-500">Siap melayani konsultasi, survey lokasi, dan pengerjaan proyek Anda.</p>
+        </div>
+
+        <div class="space-y-4 text-sm">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Alamat Utama</p>
+              <p id="contactAddress" class="font-semibold text-slate-900 mt-0.5 leading-relaxed">Jl. Danau Tamblingan, Terusan, Lelateng, Kec. Negara, Jembrana, Bali 82214</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0"><i class="fa-solid fa-diamond-turn-right"></i></div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-800">Petunjuk Arah</p>
+              <p class="font-medium text-amber-950 mt-0.5 leading-relaxed">Utara bekas Makam Babang Kardi, Jl. Danau Tamblingan, Terusan, Lelateng.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-brands fa-whatsapp text-lg"></i></div>
+            <div class="space-y-1.5">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Telepon / WhatsApp</p>
+              <div class="flex flex-wrap gap-2">
+                <a id="footerWaBtn" href="https://wa.me/6287747824466" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition">
+                  <i class="fa-brands fa-whatsapp"></i> +62 877-4782-4466
+                </a>
+                <a href="https://wa.me/6281805580462" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition">
+                  <i class="fa-brands fa-whatsapp text-emerald-400"></i> +62 818-0558-0462
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Jam Buka Workshop</p>
+              <p class="font-semibold text-slate-900 mt-0.5">Senin – Sabtu: 08.00 – 17.00 WITA</p>
+              <p class="text-xs font-semibold text-rose-600">Minggu: Tutup</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Embed Peta Lokasi -->
+      <div class="lg:col-span-7 flex flex-col gap-3">
+        <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100 flex-1 min-h-[320px]">
+          <iframe
+            title="Lokasi Workshop Minar Jaya Logam"
+            src="https://maps.google.com/maps?q=-8.365474249453555,114.61050556890527&z=17&output=embed"
+            class="w-full h-full min-h-[320px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <a href="https://www.google.com/maps?q=-8.365474249453555,114.61050556890527" target="_blank" rel="noopener noreferrer"
+           class="self-start inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition">
+          <i class="fa-solid fa-map-location-dot text-amber-400"></i>
+          <span>Buka Navigasi di Google Maps</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-6 space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black">
+            <i class="fa-solid fa-fire-burner"></i>
+          </div>
+          <div>
+            <h3 id="footerShopName" class="text-lg font-extrabold text-white">Minar Jaya Logam</h3>
+            <p class="text-xs text-amber-400 font-semibold">CV. Tri Hasta Tunggalindo</p>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-md leading-relaxed">
+          Karya Logam Bergaya untuk Hunian & Ruang Usaha. Workshop 4+ are di Lelateng, Negara, Jembrana — Bali.
+        </p>
+      </div>
+
+      <div class="md:col-span-3 space-y-2.5 text-sm">
+        <h4 class="font-bold text-white uppercase tracking-wider text-xs">Navigasi</h4>
+        <ul class="space-y-1.5 text-slate-400 text-xs sm:text-sm">
+          <li><a href="#beranda" class="hover:text-amber-400 transition">Beranda</a></li>
+          <li><a href="#tentang" class="hover:text-amber-400 transition">Tentang Kami</a></li>
+          <li><a href="#layanan" class="hover:text-amber-400 transition">Layanan</a></li>
+          <li><a href="#katalog" class="hover:text-amber-400 transition">Etalase Produk</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 space-y-2.5 text-sm">
+        <h4 class="font-bold text-white uppercase tracking-wider text-xs">Workshop</h4>
+        <p class="flex items-start gap-2 text-slate-400 text-xs">
+          <i class="fa-solid fa-location-dot text-amber-400 mt-0.5"></i>
+          <span id="footerLocation">Jl. Danau Tamblingan, Terusan, Lelateng, Kec. Negara, Jembrana, Bali 82214</span>
+        </p>
+        <p class="text-xs text-slate-400">Senin – Sabtu: 08.00 – 17.00 WITA</p>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-900 py-5 text-center text-xs text-slate-500">
+      &copy; 2026 <span id="copyrightName">Minar Jaya Logam</span> — CV. Tri Hasta Tunggalindo. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a id="floatingWaBtn" href="https://wa.me/6287747824466" target="_blank" rel="noopener noreferrer"
+     aria-label="Chat WhatsApp Minar Jaya Logam"
+     class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl shadow-emerald-900/40 flex items-center justify-center text-2xl transition transform hover:scale-105">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- MODAL DETAIL PRODUK + MINI KALKULATOR ESTIMASI -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100 bg-slate-50">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modalCat" class="text-[11px] font-bold uppercase bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg">Kategori</span>
+          <span id="modalType" class="text-[11px] font-bold bg-slate-900 text-white px-2.5 py-1 rounded-lg">Standar</span>
+        </div>
+        <button onclick="closeProductModal()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-700 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 p-5 max-h-[84vh] overflow-y-auto">
+        <!-- Galeri Foto & Video -->
+        <div class="md:col-span-6 space-y-3 min-w-0">
+          <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 border border-slate-200">
+            <img id="modalMainImg" src="" alt="Foto Produk" class="w-full h-full object-cover" />
+            <div id="modalVideoBox" class="hidden w-full h-full bg-black"></div>
+          </div>
+          <div id="modalThumbs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- Detail Spesifikasi & Mini Kalkulator -->
+        <div class="md:col-span-6 flex flex-col justify-between space-y-4 min-w-0">
+          <div class="space-y-3">
+            <h3 id="modalTitle" class="font-display text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight">Nama Produk</h3>
+            <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-baseline justify-between">
+              <span class="text-xs font-semibold text-emerald-800">Harga Estimasi / m²</span>
+              <span id="modalBasePrice" class="text-lg sm:text-xl font-extrabold text-emerald-700">Rp 0</span>
+            </div>
+            <p id="modalDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+            <div>
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Spesifikasi Material:</h4>
+              <ul id="modalSpecs" class="space-y-1 text-xs sm:text-sm text-slate-700"></ul>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <p class="text-xs font-bold text-slate-900">Simulasi Estimasi Ukuran (P × L)</p>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-1">Panjang (m)</label>
+                <input type="number" id="estP" value="4" min="0.5" step="0.5" oninput="updateMiniEstimate()" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-1">Lebar (m)</label>
+                <input type="number" id="estL" value="3" min="0.5" step="0.5" oninput="updateMiniEstimate()" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold" />
+              </div>
+              <div class="bg-slate-900 text-white px-2.5 py-1.5 rounded-xl flex flex-col justify-center">
+                <span class="text-[9px] text-slate-400">Luas</span>
+                <span id="estArea" class="text-xs font-extrabold text-amber-400">12.0 m²</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1 border-t border-slate-200">
+              <span class="text-xs text-slate-600 font-medium">Estimasi Awal:</span>
+              <span id="estTotalPrice" class="text-base sm:text-lg font-extrabold text-emerald-700">Rp 0</span>
+            </div>
+            <a id="modalWaBtn" href="https://wa.me/6287747824466" target="_blank" rel="noopener noreferrer"
+               class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span>Tanya &amp; Pesan via WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ZOOM SERTIFIKAT -->
+  <div id="certZoomModal" onclick="if(event.target === this) closeCertModal()" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100 bg-slate-50">
+        <div class="min-w-0">
+          <h3 id="certZoomTitle" class="font-bold text-sm sm:text-base text-slate-900 truncate">Sertifikat</h3>
+          <p id="certZoomMeta" class="text-[11px] text-slate-500 truncate"></p>
+        </div>
+        <button type="button" onclick="closeCertModal()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-700 shrink-0 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="bg-slate-900 p-2 sm:p-4 flex items-center justify-center max-h-[80vh]">
+        <img id="certZoomImg" src="" alt="Sertifikat" class="max-h-[72vh] w-auto object-contain rounded-xl" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://ydgpsmknmqlzuawkoecy.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_nlhheJSk_SyhnEI858rQWA_50N931-L';
+    // Gunakan nama `supabaseClient` agar tidak bentrok dengan global window.supabase dari CDN
+    let supabaseClient = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+          auth: { persistSession: false, autoRefreshToken: false }
+        });
+      }
+    } catch (e) {
+      console.warn('Gagal inisialisasi Supabase:', e);
+    }
+    let WA_NUMBER = '6287747824466'; // Default utama, otomatis ditimpa dari pengaturan Aplikasi Admin
+    const FALLBACK_IMG = 'https://placehold.co/800x600/1e293b/fbbf24?text=Minar+Jaya+Logam';
+
+    let storeData = {
+      shopName: 'Minar Jaya Logam',
+      location: 'Lelateng, Negara — Jembrana, Bali',
+      whatsapp: '6287747824466',
+      logo: '',
+      categories: [],
+      products: [],
+      certificates: []
+    };
+    let activeCategory = 'Semua';
+    let activeProduct = null;
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobileNavMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      if (!menu || !icon) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !shouldOpen);
+      icon.className = shouldOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID');
+    }
+
+    function extractYouTubeEmbed(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0` : null;
+    }
+
+    async function loadStorefront() {
+      const loader = document.getElementById('catalogLoader');
+      const grid = document.getElementById('etalaseGrid');
+      const statusPill = document.getElementById('liveStatusPill');
+
+      try {
+        if (!supabaseClient) {
+          throw new Error('Layanan katalog belum siap. Periksa koneksi internet Anda.');
+        }
+
+        const { data, error } = await supabaseClient
+          .from('etalase_sync')
+          .select('payload')
+          .eq('id', 'PUBLIC_ETALASE')
+          .maybeSingle();
+
+        if (error) {
+          throw new Error(error.message);
+        }
+
+        if (!data || !data.payload) {
+          throw new Error('Katalog produk sedang disiapkan.');
+        }
+
+        storeData = data.payload;
+        applyStoreIdentity();
+        renderCategoryBar();
+        renderCatalog();
+        renderCertificates();
+
+        if (loader) loader.classList.add('hidden');
+        if (grid) grid.classList.remove('hidden');
+
+        if (statusPill) {
+          statusPill.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+          statusPill.innerHTML = '<i class="fa-solid fa-circle text-[7px]"></i> Katalog Aktif';
+        }
+      } catch (err) {
+        const errMsg = err && err.message ? err.message : 'Koneksi terputus';
+        console.warn('Gagal memuat etalase:', errMsg);
+        if (loader) {
+          loader.innerHTML = `
+          <i class="fa-solid fa-cloud-xmark text-3xl text-rose-500"></i>
+          <p class="text-sm font-bold text-slate-700">Gagal memuat etalase produk terbaru.</p>
+          <p class="text-xs text-slate-500 max-w-md mx-auto">Pastikan koneksi internet Anda stabil, lalu coba muat ulang halaman beberapa saat lagi.</p>
+          <div>
+            <button onclick="loadStorefront()" class="mt-2 bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-slate-800 transition">Coba Muat Ulang</button>
+          </div>
+        `;
+        }
+        if (statusPill) {
+          statusPill.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/30';
+          statusPill.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-[10px]"></i> Belum Terhubung';
+        }
+      }
+    }
+
+    function applyStoreIdentity() {
+      const name = storeData.shopName || 'Minar Jaya Logam';
+      const loc = storeData.location || 'Lelateng, Negara — Jembrana, Bali';
+      const cleanWa = String(storeData.whatsapp || '').replace(/\D/g, '');
+      if (cleanWa) {
+        WA_NUMBER = cleanWa.startsWith('0') ? '62' + cleanWa.slice(1) : cleanWa;
+      }
+
+      document.title = `${name} — Karya Logam Bergaya | CV. Tri Hasta Tunggalindo`;
+      document.getElementById('navShopName').textContent = name;
+      document.getElementById('footerShopName').textContent = name;
+      document.getElementById('copyrightName').textContent = name;
+      document.getElementById('heroLocationBadge').textContent = loc;
+
+      const defaultWaMsg = encodeURIComponent(`Halo ${name}, saya ingin konsultasi & estimasi pekerjaan.`);
+      const waHref = `https://wa.me/${WA_NUMBER}?text=${defaultWaMsg}`;
+      ['headerWaBtn', 'heroWaBtn', 'footerWaBtn', 'floatingWaBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = waHref;
+      });
+
+      if (storeData.logo) {
+        const img = document.getElementById('navLogoImg');
+        const icon = document.getElementById('navLogoIcon');
+        img.src = storeData.logo;
+        img.classList.remove('hidden');
+        icon.classList.add('hidden');
+      }
+    }
+
+    function renderCategoryBar() {
+      const bar = document.getElementById('categoryFilterBar');
+      const cats = ['Semua', ...(storeData.categories || [])];
+      bar.innerHTML = cats.map(c => {
+        const isActive = c === activeCategory;
+        return `<button onclick="setCategory('${c.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition ${
+          isActive
+            ? 'bg-slate-900 text-white shadow-md'
+            : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
+        }">${c}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryBar();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('etalaseGrid');
+      const q = (document.getElementById('catalogSearch')?.value || '').toLowerCase().trim();
+
+      const list = (storeData.products || []).filter(p => {
+        const okCat = activeCategory === 'Semua' || p.category === activeCategory;
+        const okQ = !q || (p.name || '').toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-slate-200 p-12 text-center text-slate-500 text-sm">Tidak ada produk yang cocok dengan pencarian Anda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(prod => {
+        const cover = (prod.images && prod.images[0]) ? prod.images[0] : FALLBACK_IMG;
+        const waMsg = encodeURIComponent(`Halo ${storeData.shopName}, saya tertarik dengan produk: ${prod.name} (Est. ${formatRupiah(prod.pricePerSqm)}/m²). Mohon informasi lebih lanjut.`);
+        return `
+          <article class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-xl transition flex flex-col group">
+            <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer" onclick="openProductModal('${prod.id}')">
+              <img src="${cover}" alt="${prod.name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-slate-950/80 text-white px-2.5 py-1 rounded-lg backdrop-blur-sm">${prod.category}</span>
+                ${prod.videoUrl ? `<span class="text-[10px] font-bold bg-indigo-600/90 text-white px-2 py-1 rounded-lg"><i class="fa-solid fa-play mr-1"></i>Video</span>` : ''}
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-1.5 cursor-pointer" onclick="openProductModal('${prod.id}')">
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 line-clamp-2 group-hover:text-amber-600 transition">${prod.name}</h3>
+                <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 leading-relaxed">${prod.description || ''}</p>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 space-y-3">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-xs font-medium text-slate-400">Estimasi Mulai</span>
+                  <span class="text-emerald-700 font-black text-lg sm:text-xl">${formatRupiah(prod.pricePerSqm)}<span class="text-xs font-semibold text-slate-500"> / m²</span></span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="openProductModal('${prod.id}')" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-circle-info text-amber-400"></i>
+                    <span>Detail & Hitung</span>
+                  </button>
+                  <a href="https://wa.me/${WA_NUMBER}?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+                     class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Pesan WA</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openProductModal(id) {
+      const prod = (storeData.products || []).find(p => p.id === id);
+      if (!prod) return;
+      activeProduct = prod;
+
+      document.getElementById('modalCat').textContent = prod.category;
+      document.getElementById('modalType').textContent = prod.type || 'Standar';
+      document.getElementById('modalTitle').textContent = prod.name;
+      document.getElementById('modalBasePrice').textContent = formatRupiah(prod.pricePerSqm);
+      document.getElementById('modalDesc').textContent = prod.description || '-';
+
+      const specsEl = document.getElementById('modalSpecs');
+      specsEl.innerHTML = (prod.recipe || []).length > 0
+        ? prod.recipe.map(r => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-0.5"></i><span>${r.materialName}</span></li>`).join('')
+        : `<li class="text-slate-400">Hubungi kami untuk detail spesifikasi material.</li>`;
+
+      const imgs = (prod.images && prod.images.length > 0) ? prod.images : [FALLBACK_IMG];
+      showModalImg(imgs[0]);
+
+      const thumbs = document.getElementById('modalThumbs');
+      let thumbHTML = imgs.map(src => `
+        <button onclick="showModalImg('${src.replace(/'/g, "\\'")}')" class="w-16 h-12 rounded-xl overflow-hidden border-2 border-slate-200 hover:border-amber-500 shrink-0">
+          <img src="${src}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      if (prod.videoUrl) {
+        thumbHTML += `
+          <button onclick="showModalVideo('${prod.videoUrl.replace(/'/g, "\\'")}')" class="w-20 h-12 rounded-xl bg-slate-900 text-white border-2 border-indigo-400 flex flex-col items-center justify-center text-[10px] font-bold shrink-0">
+            <i class="fa-solid fa-play text-amber-400 text-xs"></i> Video
+          </button>
+        `;
+      }
+      thumbs.innerHTML = thumbHTML;
+
+      document.getElementById('estP').value = 4;
+      document.getElementById('estL').value = 3;
+      updateMiniEstimate();
+
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    function showModalImg(src) {
+      const img = document.getElementById('modalMainImg');
+      const vid = document.getElementById('modalVideoBox');
+      vid.classList.add('hidden');
+      vid.innerHTML = '';
+      img.classList.remove('hidden');
+      img.src = src;
+      img.onerror = () => { img.src = FALLBACK_IMG; };
+    }
+
+    function showModalVideo(url) {
+      const img = document.getElementById('modalMainImg');
+      const vid = document.getElementById('modalVideoBox');
+      img.classList.add('hidden');
+      vid.classList.remove('hidden');
+      const embed = extractYouTubeEmbed(url);
+      if (embed) {
+        vid.innerHTML = `<iframe src="${embed}" class="w-full h-full border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      } else {
+        vid.innerHTML = `<video src="${url}" controls autoplay playsinline class="w-full h-full object-contain bg-black"></video>`;
+      }
+    }
+
+    function updateMiniEstimate() {
+      if (!activeProduct) return;
+      const p = parseFloat(document.getElementById('estP').value) || 0;
+      const l = parseFloat(document.getElementById('estL').value) || 0;
+      const area = Math.max(0.1, p * l);
+      const total = area * (Number(activeProduct.pricePerSqm) || 0);
+
+      document.getElementById('estArea').textContent = `${area.toFixed(1)} m²`;
+      document.getElementById('estTotalPrice').textContent = formatRupiah(total);
+
+      const msg = encodeURIComponent(
+        `Halo ${storeData.shopName}, saya ingin konsultasi & estimasi untuk:\n` +
+        `• Produk: ${activeProduct.name}\n` +
+        `• Perkiraan Ukuran: ${p}m × ${l}m (${area.toFixed(1)} m²)\n` +
+        `• Estimasi Awal: ${formatRupiah(total)}\n\n` +
+        `Mohon info jadwal survey. Terima kasih.`
+      );
+      document.getElementById('modalWaBtn').href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+    }
+
+    function closeProductModal() {
+      document.getElementById('modalVideoBox').innerHTML = '';
+      document.getElementById('productModal').classList.add('hidden');
+    }
+
+    function renderCertificates() {
+      const section = document.getElementById('sertifikat');
+      const grid = document.getElementById('certificatesGrid');
+      const certs = Array.isArray(storeData.certificates) ? storeData.certificates : [];
+      if (!section || !grid) return;
+
+      if (certs.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      grid.innerHTML = certs.map(c => `
+        <article onclick="openCertModal('${c.id}')" class="cursor-pointer bg-[#faf9f6] rounded-2xl border border-stone-200 overflow-hidden hover:shadow-lg hover:border-amber-500/60 transition group">
+          <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
+            <img src="${c.image}" alt="${c.title}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition flex items-center justify-center">
+              <span class="opacity-0 group-hover:opacity-100 bg-slate-950/80 text-white text-xs font-bold px-3 py-1.5 rounded-full transition">
+                <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Perbesar
+              </span>
+            </div>
+          </div>
+          <div class="p-4 space-y-1">
+            <h3 class="font-bold text-sm sm:text-base text-stone-900 line-clamp-1">${c.title}</h3>
+            <p class="text-xs text-stone-500 line-clamp-1">${c.issuer || ''}${c.year ? ' • ' + c.year : ''}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openCertModal(certId) {
+      const cert = (storeData.certificates || []).find(c => c.id === certId);
+      if (!cert) return;
+      document.getElementById('certZoomTitle').textContent = cert.title;
+      document.getElementById('certZoomMeta').textContent = `${cert.issuer || ''}${cert.year ? ' • ' + cert.year : ''}`;
+      document.getElementById('certZoomImg').src = cert.image;
+      document.getElementById('certZoomModal').classList.remove('hidden');
+    }
+
+    function closeCertModal() {
+      document.getElementById('certZoomModal').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', loadStorefront);
+  </script>
+</body>
+</html>
